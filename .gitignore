@@ -1,0 +1,47 @@
+# Environment files — never commit these
+.env.local
+.env.cliente
+.env
+
+# Sensitive credentials
+.tokens.db
+credentials.md
+
+# SSL certificates and keys
+ssl/
+
+# WireGuard keys
+wg-easy/
+wireguard/privatekey
+wireguard/publickey
+wireguard/peers/
+EM-Alberto-local.conf
+
+# Claude Code settings
+.claude/
+
+# Nextcloud + DB data
+nextcloud/
+portainer/
+adguard/
+
+# Marketing media
+marketing/
+
+# Business/client documents — internal use only
+memory.md
+claude.md
+documentacion-cliente.md
+server-config.md
+client-docs/
+ascii-art.txt
+ascii-art-3.txt
+v5.jpg
+v6.jpg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

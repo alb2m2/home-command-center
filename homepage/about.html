@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Gupta Home System</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8750A;
+      --navy:   #1B2E5E;
+      --navy2:  #233978;
+      --bg:     #F0F4FA;
+      --card:   #FFFFFF;
+      --text:   #1A1A2E;
+      --muted:  #6B7A99;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .back { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; }
+    .back:hover { color: #fff; }
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+    .header-logo img { width: 36px; height: 36px; object-fit: contain; }
+    .header-logo span { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0D1520 100%);
+      padding: 80px 2rem 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,117,10,0.08) 0%, transparent 70%);
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,117,10,0.15);
+      border: 1px solid rgba(232,117,10,0.3);
+      color: var(--orange);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 40px;
+    }
+
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 2rem; font-weight: 800; color: var(--orange); }
+    .hero-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 70px 2rem; max-width: 1060px; margin: 0 auto; }
+
+    .sec-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 40px;
+      line-height: 1.2;
+    }
+
+    /* ── BENEFITS GRID ── */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .benefit {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(27,46,94,0.08);
+      border: 1px solid rgba(27,46,94,0.06);
+      transition: transform 0.15s;
+    }
+    .benefit:hover { transform: translateY(-3px); }
+
+    .benefit-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .benefit h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .benefit p  { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── WHAT YOU OWN ── */
+    .own-section {
+      background: var(--navy);
+      padding: 70px 2rem;
+    }
+
+    .own-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .own-section .sec-label { color: rgba(255,255,255,0.4); }
+    .own-section h2 { color: #fff; margin-bottom: 40px; }
+
+    .own-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .own-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .own-item-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .own-item-name { font-size: 0.88rem; font-weight: 700; color: #fff; }
+    .own-item-sub  { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* ── PRIVACY STATEMENT ── */
+    .privacy {
+      background: var(--orange);
+      padding: 60px 2rem;
+      text-align: center;
+    }
+
+    .privacy h2 {
+      color: #fff;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .privacy p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── SUPPORT ── */
+    .support {
+      background: #0F1B35;
+      padding: 60px 2rem;
+      text-align: center;
+    }
+
+    .support h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+    .support p  { color: rgba(255,255,255,0.5); margin-bottom: 28px; font-size: 0.9rem; }
+
+    .support-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .support-link {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .support-link:hover { background: rgba(255,255,255,0.12); }
+    .support-link.primary { background: var(--orange); border-color: var(--orange); }
+    .support-link.primary:hover { background: #C5630A; }
+
+    .powered {
+      margin-top: 40px;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.72rem;
+    }
+    .powered a { color: var(--orange); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-stat-row { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="back" href="/">← Back to Dashboard</a>
+  <div class="header-logo">
+    <img src="v6.jpg" alt="Electrical Masters" />
+    <span>Electrical Masters</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Gupta Home System</div>
+  <h1>Your home.<br>Your rules.<br><span>Your data.</span></h1>
+  <p>Everything you need to run your home — smart controls, private cloud, family tools, and secure remote access — all in one place, on your own server.</p>
+
+  <div class="hero-stat-row">
+    <div class="hero-stat"><div class="num">8</div><div class="lbl">Services running</div></div>
+    <div class="hero-stat"><div class="num">916GB</div><div class="lbl">Private storage</div></div>
+    <div class="hero-stat"><div class="num">0</div><div class="lbl">Monthly fees</div></div>
+    <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Always on</div></div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section>
+  <p class="sec-label">Why it matters</p>
+  <h2>Built for how you actually live</h2>
+  <div class="benefits">
+
+    <div class="benefit">
+      <div class="benefit-icon">🔒</div>
+      <h3>Your data never leaves home</h3>
+      <p>Photos, files, passwords, and home data stay on your server — not on Amazon, Google, or Apple's computers.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">📱</div>
+      <h3>One screen for everything</h3>
+      <p>Bills, smart controls, family photos, calendar, news — all accessible from one dashboard on any device.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🌍</div>
+      <h3>Access from anywhere</h3>
+      <p>WireGuard VPN gives you secure, private access to your home system from anywhere in the world.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">💰</div>
+      <h3>One-time cost, forever yours</h3>
+      <p>No cloud storage fees, no subscriptions. You own the hardware and everything on it.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🤖</div>
+      <h3>Your home gets smarter</h3>
+      <p>Home Assistant connects your lights, climate, cameras, and appliances into smart automations that work for you.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🛠️</div>
+      <h3>Remote support included</h3>
+      <p>Your installer can diagnose and fix most issues remotely via VPN — no need to schedule an on-site visit.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">📋</div>
+      <h3>Key contacts always at hand</h3>
+      <p>Pediatrician, family doctor, babysitter, neighbors — one tap away on every device. No more searching through phones or asking "what's the doctor's number?" during a stressful moment.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🛒</div>
+      <h3>Less friction for the whole family</h3>
+      <p>Shared grocery lists, family calendar, and notes that sync across every device — without subscriptions. Add something to the list from your phone; your partner sees it immediately.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT YOU OWN -->
+<div class="own-section">
+  <div class="own-inner">
+    <p class="sec-label">What's running in your home</p>
+    <h2>Everything in your system</h2>
+    <div class="own-grid">
+
+      <div class="own-item">
+        <div class="own-item-icon">🏠</div>
+        <div>
+          <div class="own-item-name">Home Assistant</div>
+          <div class="own-item-sub">Smart home automation</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">☁️</div>
+        <div>
+          <div class="own-item-name">Nextcloud</div>
+          <div class="own-item-sub">Files, photos & calendar</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">📸</div>
+        <div>
+          <div class="own-item-name">Memories</div>
+          <div class="own-item-sub">Private photo gallery</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">💬</div>
+        <div>
+          <div class="own-item-name">Nextcloud Talk</div>
+          <div class="own-item-sub">Family chat & video calls</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">🔐</div>
+        <div>
+          <div class="own-item-name">Vaultwarden</div>
+          <div class="own-item-sub">Private password manager</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">🌐</div>
+        <div>
+          <div class="own-item-name">WireGuard VPN</div>
+          <div class="own-item-sub">Secure remote access</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">🛡️</div>
+        <div>
+          <div class="own-item-name">AdGuard</div>
+          <div class="own-item-sub">Network-wide ad blocking</div>
+        </div>
+      </div>
+
+      <div class="own-item">
+        <div class="own-item-icon">💿</div>
+        <div>
+          <div class="own-item-name">916 GB Storage</div>
+          <div class="own-item-sub">Private SSD for your data</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div class="privacy">
+  <h2>Your data. Full stop.</h2>
+  <p>Unlike Google Photos, iCloud, or Amazon — your files, photos, and home data never leave your house. No company has access. No ads. No tracking. Just yours.</p>
+</div>
+
+<!-- SHARE -->
+<div style="background:#F0F4FA;padding:50px 2rem;text-align:center;">
+  <p style="font-size:1.6rem;font-weight:800;color:#1B2E5E;margin-bottom:6px;letter-spacing:-0.02em;">Your friends deserve this too ✨</p>
+  <p style="color:#6B7A99;font-size:0.88rem;margin-bottom:22px;">Share the idea — they'll thank you later</p>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+    <a href="https://wa.me/?text=I%20have%20my%20own%20private%20smart%20home%20system%20%E2%80%94%20no%20Google%2C%20no%20Amazon%2C%20no%20monthly%20fees.%20Check%20it%20out%3A%20https%3A%2F%2Fcobblights.pro%2Fhome-command-center" target="_blank" title="Share on WhatsApp" style="background:#25D366;color:#fff;text-decoration:none;padding:12px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.528 5.845L.057 23.5l5.818-1.525A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.516-5.16-1.41l-.37-.22-3.45.904.921-3.36-.24-.384A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcobblights.pro%2Fhome-command-center" target="_blank" title="Share on Facebook" style="background:#1877F2;color:#fff;text-decoration:none;padding:12px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    <a href="https://reddit.com/submit?url=https%3A%2F%2Fcobblights.pro%2Fhome-command-center&title=I%20have%20my%20own%20private%20Home%20Command%20Center" target="_blank" title="Share on Reddit" style="background:#FF4500;color:#fff;text-decoration:none;padding:12px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a>
+    <a href="https://twitter.com/intent/tweet?text=I%20have%20my%20own%20private%20Home%20Command%20Center%20%F0%9F%8F%A0%F0%9F%94%92%20No%20cloud%20fees%2C%20total%20privacy&url=https%3A%2F%2Fcobblights.pro%2Fhome-command-center" target="_blank" title="Share on X" style="background:#000;color:#fff;text-decoration:none;padding:12px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <button onclick="navigator.clipboard.writeText('https://cobblights.pro/home-command-center').then(()=>{this.style.background='#2E9C50';setTimeout(()=>this.style.background='#1B2E5E',2000)})" title="Copy link" style="background:#1B2E5E;color:#fff;border:none;padding:12px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.3s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+  </div>
+</div>
+
+<!-- SUPPORT -->
+<div class="support">
+  <h2>Need help? We've got you.</h2>
+  <p>Remote support via VPN — most issues fixed without an on-site visit.</p>
+  <div class="support-links">
+    <a class="support-link primary" href="tel:+17868479619">📞 Call (786) 847-9619</a>
+    <a class="support-link" href="mailto:alberto.matamoros@cobblights.pro">✉️ Email Support</a>
+    <a class="support-link" href="/help.html">❓ Help & FAQ</a>
+    <a class="support-link" href="https://cobblights.pro" target="_blank">🌐 cobblights.pro</a>
+  </div>
+  <p class="powered">Designed & installed by <a href="https://cobblights.pro">Electrical Masters — Lights and More</a></p>
+</div>
+
+</body>
+</html>

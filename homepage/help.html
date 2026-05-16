@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help & FAQ — Gupta Home System</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8750A;
+      --navy:   #1B2E5E;
+      --bg:     #F0F4FA;
+      --card:   #FFFFFF;
+      --text:   #1A1A2E;
+      --muted:  #6B7A99;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--navy);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover { color: #fff; }
+
+    .header-title {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .support-btn {
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #233978 100%);
+      padding: 48px 2rem;
+      text-align: center;
+    }
+    .hero h1 { color: #fff; font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p  { color: rgba(255,255,255,0.6); font-size: 1rem; }
+
+    /* SEARCH */
+    .search-wrap {
+      max-width: 500px;
+      margin: 24px auto 0;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: none;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* QUICK LINKS */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 2px 12px rgba(27,46,94,0.08);
+      border: 1px solid rgba(27,46,94,0.06);
+      transition: transform 0.15s;
+    }
+    .quick-card:hover { transform: translateY(-2px); }
+    .quick-card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .quick-card .label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .quick-card .sub   { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    /* SECTIONS */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--orange);
+      display: inline-block;
+    }
+
+    .section { margin-bottom: 3rem; }
+
+    /* FAQ ACCORDION */
+    details {
+      background: var(--card);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(27,46,94,0.06);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: '+'; color: var(--orange); font-size: 1.2rem; font-weight: 300; }
+    details[open] summary::after { content: '−'; }
+
+    .answer {
+      padding: 0 1.25rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .answer ol, .answer ul { padding-left: 1.4rem; margin-top: 6px; }
+    .answer li { margin-bottom: 4px; }
+    .answer strong { color: var(--text); }
+    .answer a { color: var(--orange); }
+
+    /* CONTACT CARD */
+    .contact-card {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      color: #fff;
+      margin-top: 2rem;
+    }
+    .contact-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .contact-card p  { color: rgba(255,255,255,0.65); margin-bottom: 20px; font-size: 0.9rem; }
+    .contact-card a  {
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: inline-block;
+      margin: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-link" href="/">← Home</a>
+  <div class="header-title">Help & FAQ</div>
+  <a class="support-btn" href="tel:+17868479619">Call Support</a>
+</header>
+
+<div class="hero">
+  <h1>How can we help?</h1>
+  <p>Guides, troubleshooting, and answers for your Gupta Home System</p>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search questions…" oninput="filterFAQ(this.value)" />
+  </div>
+</div>
+
+<main>
+
+  <!-- QUICK ACCESS -->
+  <div class="quick-grid" style="margin-top:0;">
+    <a class="quick-card" href="#remote-access">
+      <div class="icon">🔒</div>
+      <div class="label">Remote Access</div>
+      <div class="sub">Access from outside</div>
+    </a>
+    <a class="quick-card" href="#home-assistant">
+      <div class="icon">🏠</div>
+      <div class="label">Home Assistant</div>
+      <div class="sub">Smart home controls</div>
+    </a>
+    <a class="quick-card" href="#nextcloud">
+      <div class="icon">📸</div>
+      <div class="label">Sync Photos</div>
+      <div class="sub">Files & photos</div>
+    </a>
+    <a class="quick-card" href="#family-tools">
+      <div class="icon">📅</div>
+      <div class="label">Family Tools</div>
+      <div class="sub">Calendar & contacts</div>
+    </a>
+    <a class="quick-card" href="#passwords">
+      <div class="icon">🔐</div>
+      <div class="label">Passwords</div>
+      <div class="sub">Vaultwarden</div>
+    </a>
+    <a class="quick-card" href="#troubleshooting">
+      <div class="icon">🛠️</div>
+      <div class="label">Troubleshooting</div>
+      <div class="sub">Something not working?</div>
+    </a>
+  </div>
+
+  <!-- REMOTE ACCESS -->
+  <div class="section" id="remote-access">
+    <div class="section-title">🔒 Remote Access (VPN)</div>
+
+    <details open>
+      <summary>How do I access my home system from outside?</summary>
+      <div class="answer">
+        <ol>
+          <li>Open the <strong>WireGuard app</strong> on your phone or computer</li>
+          <li>Tap your connection to toggle it <strong>ON</strong></li>
+          <li>Once connected, open your browser and go to <a href="http://gupta.home">gupta.home</a> — everything works as if you were home</li>
+          <li>When you're done, toggle WireGuard <strong>OFF</strong> to return to normal internet</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I install WireGuard on a new device?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download <strong>WireGuard</strong> from the App Store (iPhone/iPad) or Google Play (Android)</li>
+          <li>Contact your installer at <strong>(786) 847-9619</strong> — they will generate a QR code for your device</li>
+          <li>In the WireGuard app, tap <strong>+</strong> → <strong>Scan QR Code</strong></li>
+          <li>Name your connection (e.g. "Gupta Home") and save</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>WireGuard is connected but I can't reach the dashboard</summary>
+      <div class="answer">
+        <ul>
+          <li>Make sure you're connected to WireGuard (toggle is blue/green)</li>
+          <li>Try opening <a href="http://gupta.home">http://gupta.home</a> — use http, not https</li>
+          <li>If that doesn't work, try <a href="http://10.8.0.1">http://10.8.0.1</a></li>
+          <li>Still not working? Contact support at (786) 847-9619</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- HOME ASSISTANT -->
+  <div class="section" id="home-assistant">
+    <div class="section-title">🏠 Home Assistant</div>
+
+    <details>
+      <summary>How do I control my lights?</summary>
+      <div class="answer">
+        <ol>
+          <li>Open <strong>Home Assistant</strong> from your dashboard</li>
+          <li>Your rooms and devices appear on the main screen</li>
+          <li>Tap any light to turn it on or off — tap and hold to adjust brightness</li>
+          <li>You can also use the <strong>Home Assistant</strong> mobile app for quick control from your phone's home screen</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I create an automation (e.g. lights on at sunset)?</summary>
+      <div class="answer">
+        For custom automations, contact your installer at <strong>(786) 847-9619</strong>. They can set up schedules, scenes, and automations tailored to your home remotely.
+      </div>
+    </details>
+
+    <details>
+      <summary>The Home Assistant app says "Cannot connect"</summary>
+      <div class="answer">
+        <ul>
+          <li><strong>At home:</strong> Make sure you're connected to your home WiFi</li>
+          <li><strong>Away from home:</strong> Enable WireGuard VPN first, then try again</li>
+          <li>Try accessing via browser at <a href="http://gupta.home:8123">gupta.home:8123</a></li>
+          <li>If still not working, contact support</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- NEXTCLOUD -->
+  <div class="section" id="nextcloud">
+    <div class="section-title">☁️ Nextcloud — Files & Photos</div>
+
+    <details open>
+      <summary>How do I automatically sync photos from my iPhone?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download the <strong>Nextcloud</strong> app from the <strong>App Store</strong></li>
+          <li>Open it → tap <strong>Add Account</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> · Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Go to <strong>Settings</strong> (bottom right) → tap <strong>Auto Upload</strong></li>
+          <li>Enable <strong>Auto Upload Photos</strong> and <strong>Auto Upload Videos</strong></li>
+          <li>Done — new photos sync automatically whenever you're on WiFi or VPN</li>
+        </ol>
+        <p style="margin-top:8px">📁 Photos land in <strong>Nextcloud → Photos</strong> and appear in <strong>Memories</strong> automatically.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I automatically sync photos from my Android phone?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download the <strong>Nextcloud</strong> app from <strong>Google Play</strong></li>
+          <li>Open it → tap <strong>Add Account</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> · Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Tap the <strong>≡ menu</strong> → <strong>Auto Upload</strong></li>
+          <li>Tap the <strong>+</strong> button → select your <strong>Camera</strong> folder</li>
+          <li>Choose upload destination (e.g. <strong>Photos/Camera</strong>) → tap <strong>Done</strong></li>
+        </ol>
+        <p style="margin-top:8px">New photos will sync automatically in the background.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I sync files from my Windows PC?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download the <strong>Nextcloud Desktop</strong> app from <a href="https://nextcloud.com/install/#install-clients" target="_blank">nextcloud.com/install</a></li>
+          <li>Install it and click <strong>Log in</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> (make sure you're on home WiFi or VPN)</li>
+          <li>Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Choose which folders on your PC to sync → click <strong>Connect</strong></li>
+          <li>A <strong>Nextcloud folder</strong> appears in File Explorer — anything you drop in syncs automatically</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I sync files from my Mac?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download the <strong>Nextcloud Desktop</strong> app from <a href="https://nextcloud.com/install/#install-clients" target="_blank">nextcloud.com/install</a></li>
+          <li>Open it → click <strong>Log in to your Nextcloud</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> (on home WiFi or VPN)</li>
+          <li>Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Select which folders to sync → click <strong>Connect</strong></li>
+          <li>A <strong>Nextcloud folder</strong> appears in Finder — drop files in to sync them</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I share a file with someone?</summary>
+      <div class="answer">
+        <ol>
+          <li>Open <strong>Nextcloud</strong> from your dashboard → go to <strong>Files</strong></li>
+          <li>Find your file and click the <strong>Share</strong> icon (➕ circle)</li>
+          <li>Enter the person's email or create a shareable link</li>
+          <li>The file never leaves your server — only the link is shared</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I access my files on my phone without the app?</summary>
+      <div class="answer">
+        <ol>
+          <li>Make sure you're on home WiFi or WireGuard VPN</li>
+          <li>Open your browser and go to <strong>http://gupta.home</strong></li>
+          <li>Click <strong>Nextcloud</strong> → log in with <strong>mohit</strong> and your password</li>
+          <li>Access all your files directly in the browser</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I create an account for a family member?</summary>
+      <div class="answer">
+        <p>Each family member gets their own private space — their own files, photos, and login.</p>
+        <ol>
+          <li>Open <strong>Nextcloud</strong> from your dashboard</li>
+          <li>Click your <strong>profile picture</strong> (top right corner) → <strong>Users</strong></li>
+          <li>Click <strong>New user</strong> (top right)</li>
+          <li>Fill in:
+            <ul>
+              <li><strong>Username</strong> — e.g. <code>priya</code> (no spaces, lowercase)</li>
+              <li><strong>Display name</strong> — e.g. <code>Priya Gupta</code></li>
+              <li><strong>Password</strong> — choose something they can change later</li>
+              <li><strong>Email</strong> — optional, used for password recovery</li>
+              <li><strong>Groups</strong> — type <code>family</code> and select it ← important</li>
+            </ul>
+          </li>
+          <li>Click the <strong>✓ checkmark</strong> to save</li>
+          <li>Share the username and password with the family member</li>
+          <li>They log in at <strong>http://gupta.home</strong> → Nextcloud — the <strong>Family</strong> shared folder appears automatically in their files</li>
+        </ol>
+        <p style="margin-top:8px">💡 Adding them to the <strong>family</strong> group gives them instant access to the shared Family folder — no extra steps needed.</p>
+      </div>
+    </details>
+  </div>
+
+    <details>
+      <summary>How do I set up shared family contacts on my phone?</summary>
+      <div class="answer">
+        <p>Your system has a <strong>Family Contacts</strong> address book shared between all family members. Add your doctor, pediatrician, babysitter, neighbors — everyone sees the same contacts.</p>
+        <p style="margin-top:8px;margin-bottom:8px;"><strong>Add contacts:</strong> Open Nextcloud → <strong>Contacts</strong> → select <strong>Family Contacts</strong> → click <strong>+</strong></p>
+        <p><strong>Sync to iPhone:</strong></p>
+        <ol>
+          <li>Go to iPhone <strong>Settings → Contacts → Accounts → Add Account → Other</strong></li>
+          <li>Tap <strong>Add CardDAV Account</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> · Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Tap <strong>Next</strong> — your family contacts will sync automatically</li>
+        </ol>
+        <p style="margin-top:8px"><strong>Sync to Android:</strong> Download <strong>DAVx⁵</strong> from Play Store → Add account → URL: <strong>http://gupta.home/remote.php/dav</strong></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I create a shared grocery list or task list?</summary>
+      <div class="answer">
+        <p>Use <strong>Nextcloud Tasks</strong> for shared lists — grocery, chores, to-dos. All family members can add, check off, and see updates in real time.</p>
+        <ol>
+          <li>Open Nextcloud → click <strong>Tasks</strong> (checkmark icon)</li>
+          <li>Click <strong>+ New list</strong> → name it (e.g. "Grocery List")</li>
+          <li>Click the <strong>Share</strong> icon next to the list → add family members by username</li>
+          <li>Anyone in the family can now add and check off items</li>
+        </ol>
+        <p style="margin-top:8px"><strong>Sync to iPhone Reminders app:</strong></p>
+        <ol>
+          <li>Go to iPhone <strong>Settings → Reminders → Accounts → Add Account → Other</strong></li>
+          <li>Tap <strong>Add CalDAV Account</strong></li>
+          <li>Server: <strong>http://gupta.home</strong> · Username: <strong>mohit</strong> · Password: your Nextcloud password</li>
+          <li>Your tasks will appear in the iPhone Reminders app automatically</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAMILY TOOLS -->
+  <div class="section" id="family-tools">
+    <div class="section-title">📅 Family Tools</div>
+
+    <details>
+      <summary>How do I add an event to the dashboard?</summary>
+      <div class="answer">
+        <p>Events on the dashboard come from the <strong>Family</strong> calendar in Nextcloud. To add one:</p>
+        <ol>
+          <li>Open <strong>Nextcloud</strong> from your dashboard → click <strong>Calendar</strong></li>
+          <li>Click the <strong>+</strong> on the date you want → select the <strong>Family</strong> calendar</li>
+          <li>Fill in the event name, time, and location → Save</li>
+        </ol>
+        <p style="margin-top:8px">The event appears automatically on your dashboard the day it's scheduled — no refresh needed.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I add or update a key contact (doctor, babysitter…)?</summary>
+      <div class="answer">
+        <ol>
+          <li>Open <strong>Nextcloud</strong> → click <strong>Contacts</strong></li>
+          <li>Select the <strong>Family Contacts</strong> address book on the left</li>
+          <li>Click <strong>+</strong> to add a new contact — fill in name, role (use the <em>Title</em> field), and phone</li>
+          <li>The contact appears on your dashboard automatically</li>
+        </ol>
+        <p style="margin-top:8px">💡 Use the <strong>Title</strong> field for the role (e.g. Pediatrician, Babysitter) — that's what the dashboard shows.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I use the Shared Drive?</summary>
+      <div class="answer">
+        <p>The <strong>Shared Drive</strong> is a folder in Nextcloud that every family member can access.</p>
+        <ol>
+          <li>Click <strong>Shared Drive</strong> from your dashboard — it opens the Family folder in Nextcloud</li>
+          <li>Upload files, photos, or documents here to share with the whole family</li>
+          <li>Files are stored on your private server — not on Google Drive or iCloud</li>
+        </ol>
+        <p style="margin-top:8px">To access from your phone, use the <strong>Nextcloud app</strong> → Files → Family folder.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- PASSWORDS -->
+  <div class="section" id="passwords">
+    <div class="section-title">🔐 Passwords (Vaultwarden)</div>
+
+    <details>
+      <summary>How do I use the password manager?</summary>
+      <div class="answer">
+        <ol>
+          <li>Open <strong>Passwords</strong> from your dashboard</li>
+          <li>Log in with your account credentials</li>
+          <li>Add passwords for your home services — electricity, water, internet, etc.</li>
+          <li>Install the <strong>Bitwarden</strong> browser extension to auto-fill passwords on websites</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I set up auto-fill on my iPhone?</summary>
+      <div class="answer">
+        <ol>
+          <li>Download <strong>Bitwarden</strong> from the App Store (free)</li>
+          <li>Log in using your Vaultwarden server address: <strong>https://vault.hagupta.duckdns.org</strong></li>
+          <li>Go to iPhone <strong>Settings → Passwords → Password Options</strong></li>
+          <li>Enable <strong>Bitwarden</strong> as your AutoFill provider</li>
+          <li>Now when you visit any website, your iPhone will offer to fill the password automatically</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="section" id="troubleshooting">
+    <div class="section-title">🛠️ Troubleshooting</div>
+
+    <details>
+      <summary>The dashboard (gupta.home) won't load</summary>
+      <div class="answer">
+        <ul>
+          <li><strong>At home:</strong> Make sure your device is on your home WiFi (not mobile data)</li>
+          <li>Try typing the full address: <strong>http://gupta.home</strong> (not https)</li>
+          <li>Try the IP address directly: <a href="http://192.168.1.65">http://192.168.1.65</a></li>
+          <li>Restart your device and try again</li>
+          <li>If nothing works, contact support — remote fix is usually fast</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>A service shows "Offline" on the dashboard</summary>
+      <div class="answer">
+        This usually means the service restarted or needs attention. Contact your installer at <strong>(786) 847-9619</strong> — most issues can be fixed remotely in minutes without a visit.
+      </div>
+    </details>
+
+    <details>
+      <summary>The server seems slow or unresponsive</summary>
+      <div class="answer">
+        <ul>
+          <li>Check the <strong>System Overview</strong> section on your dashboard — it shows CPU, RAM, and disk usage</li>
+          <li>If usage is very high, the server may just need a moment</li>
+          <li>For persistent issues, contact support</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>I forgot my password for Home Assistant or Nextcloud</summary>
+      <div class="answer">
+        Contact your installer at <strong>(786) 847-9619</strong> or email <strong>alberto.matamoros@cobblights.pro</strong>. They can reset your password remotely.
+      </div>
+    </details>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h3>Still need help?</h3>
+    <p>Your installer provides remote support via VPN — most issues are fixed in minutes without a visit.</p>
+    <a href="tel:+17868479619">📞 (786) 847-9619</a>
+    <a href="mailto:alberto.matamoros@cobblights.pro">✉️ Email Support</a>
+  </div>
+
+</main>
+
+<script>
+function filterFAQ(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('details').forEach(d => {
+    const text = d.textContent.toLowerCase();
+    d.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>

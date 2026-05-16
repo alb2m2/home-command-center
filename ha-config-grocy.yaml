@@ -1,0 +1,31 @@
+# Grocy REST Integration
+rest:
+  - resource: "http://192.168.1.65:9283/api/chores"
+    headers:
+      GROCY-API-KEY: "lAqtB0mNjrUhvIZD2XNu8A7yHeFfVFQOayebrvYUILcNYt2Ydl"
+      Content-Type: "application/json"
+    scan_interval: 3600
+    sensor:
+      - name: "Grocy Chores Total"
+        value_template: "{{ value_json | length }}"
+        unit_of_measurement: "chores"
+      - name: "Grocy Chores Due"
+        value_template: >
+          {{ value_json | selectattr('next_estimated_execution_time', 'ne', None) 
+             | selectattr('next_estimated_execution_time', 'lt', now().isoformat()) 
+             | list | length }}
+        unit_of_measurement: "overdue"
+
+  - resource: "http://192.168.1.65:9283/api/chores?due_soon_days=7"
+    headers:
+      GROCY-API-KEY: "lAqtB0mNjrUhvIZD2XNu8A7yHeFfVFQOayebrvYUILcNYt2Ydl"
+      Content-Type: "application/json"
+    scan_interval: 3600
+    sensor:
+      - name: "Grocy Chores Due Soon"
+        value_template: "{{ value_json | length }}"
+        unit_of_measurement: "chores"
+        json_attributes_path: "$"
+        json_attributes:
+          - "name"
+          - "next_estimated_execution_time"
